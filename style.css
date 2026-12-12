@@ -1,0 +1,822 @@
+/* ===================================
+   基本設定
+=================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Zen Maru Gothic", sans-serif;
+
+    color: #426b82;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255,255,255,0.9),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(174,231,255,0.45),
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #eafaff,
+            #d5f4ff,
+            #f8faff
+        );
+
+    overflow-x: hidden;
+}
+
+/* 背景の光 */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 30% 40%,
+            rgba(255,255,255,0.7),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 75% 20%,
+            rgba(180,235,255,0.35),
+            transparent 35%
+        );
+
+    animation: waterLight 9s ease-in-out infinite alternate;
+}
+
+@keyframes waterLight {
+    from {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* 背景の光の粒 */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.7) 2px, transparent 3px),
+        radial-gradient(circle, rgba(160,225,255,.6) 1px, transparent 2px);
+
+    background-size:
+        120px 140px,
+        190px 200px,
+        240px 220px;
+
+    background-position:
+        10px 20px,
+        70px 100px,
+        120px 40px;
+
+    animation: sparkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* ===================================
+   泡
+=================================== */
+
+.bubble {
+    position: fixed;
+
+    z-index: -1;
+    bottom: -100px;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.35);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    box-shadow:
+        inset 3px 3px 8px rgba(255,255,255,0.7),
+        0 0 12px rgba(255,255,255,0.3);
+
+    pointer-events: none;
+
+    animation: float 12s infinite ease-in;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-55vh) translateX(20px) scale(1);
+    }
+
+    100% {
+        transform: translateY(-115vh) translateX(-20px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.bubble1 { left: 5%; animation-delay: 0s; }
+.bubble2 { left: 15%; width: 20px; height: 20px; animation-delay: 2s; }
+.bubble3 { left: 25%; width: 45px; height: 45px; animation-delay: 4s; }
+.bubble4 { left: 35%; animation-delay: 1s; }
+.bubble5 { left: 45%; width: 15px; height: 15px; animation-delay: 3s; }
+.bubble6 { left: 55%; width: 35px; height: 35px; animation-delay: 5s; }
+.bubble7 { left: 65%; width: 22px; height: 22px; animation-delay: 1.5s; }
+.bubble8 { left: 75%; width: 40px; height: 40px; animation-delay: 6s; }
+.bubble9 { left: 85%; width: 25px; height: 25px; animation-delay: 7s; }
+.bubble10 { left: 95%; width: 18px; height: 18px; animation-delay: 2.5s; }
+.bubble11 { left: 10%; width: 32px; height: 32px; animation-delay: 8s; }
+.bubble12 { left: 90%; width: 14px; height: 14px; animation-delay: 4.5s; }
+.bubble13 { left: 30%; width: 18px; height: 18px; animation-delay: 9s; }
+.bubble14 { left: 50%; width: 28px; height: 28px; animation-delay: 6.5s; }
+.bubble15 { left: 70%; width: 16px; height: 16px; animation-delay: 3.5s; }
+.bubble16 { left: 20%; width: 38px; height: 38px; animation-delay: 10s; }
+.bubble17 { left: 80%; width: 24px; height: 24px; animation-delay: 5.5s; }
+.bubble18 { left: 60%; width: 12px; height: 12px; animation-delay: 11s; }
+
+/* ===================================
+   タイトル
+=================================== */
+
+.main-header {
+    padding: 65px 20px 10px;
+}
+
+h1 {
+    margin: 10px 0;
+
+    font-size: clamp(30px, 6vw, 48px);
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #6baecb;
+
+    text-shadow:
+        0 3px 12px rgba(255,255,255,0.9),
+        0 5px 15px rgba(100,190,220,0.15);
+}
+
+.main-header p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #83b9ca;
+}
+
+.title-decoration {
+    color: #9bd8e8;
+    font-size: 18px;
+}
+
+.header-decoration {
+    margin-top: 20px;
+    font-size: 25px;
+    color: #9ed8e9;
+}
+
+/* ===================================
+   曲一覧エリア
+=================================== */
+
+.song-container {
+    width: 90%;
+    max-width: 800px;
+
+    margin: 45px auto;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.38);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 10px 40px rgba(100,180,210,0.12),
+        inset 0 0 20px rgba(255,255,255,0.3);
+}
+
+.song-container h2 {
+    color: #65a9c5;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.container-description {
+    color: #91bdca;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* ===================================
+   曲カード
+=================================== */
+
+.song-card {
+    position: relative;
+
+    margin: 16px 0;
+    padding: 16px 20px;
+
+    background: rgba(255,255,255,0.43);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    border-radius: 20px;
+
+    text-align: left;
+
+    box-shadow:
+        0 5px 20px rgba(100,180,210,0.08),
+        inset 0 0 12px rgba(255,255,255,0.3);
+
+    transition: 0.35s;
+}
+
+.song-card:hover {
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,0.7);
+
+    box-shadow:
+        0 10px 25px rgba(100,180,210,0.16);
+}
+
+.song-title {
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #4d91b0;
+
+    margin: 0 0 6px;
+}
+
+.artist-name {
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #83aebe;
+
+    margin: 0;
+
+    letter-spacing: 1px;
+}
+
+/* ===================================
+   検索
+=================================== */
+
+.search-area {
+    margin: 25px 0;
+}
+
+#search-input {
+    width: 90%;
+    max-width: 450px;
+
+    padding: 14px 20px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.65);
+
+    color: #426b82;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+#search-input::placeholder {
+    color: #9bbfcd;
+}
+
+#search-input:focus {
+    border-color: #8bd1e8;
+
+    box-shadow:
+        0 0 15px rgba(100,190,220,0.25);
+
+    background: rgba(255,255,255,0.85);
+}
+
+/* ===================================
+   ソート
+=================================== */
+
+.sort-area {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 25px 0 30px;
+
+    color: #6baecb;
+    font-size: 14px;
+}
+
+.custom-select {
+    position: relative;
+    width: 170px;
+}
+
+.sort-button {
+    width: 100%;
+
+    padding: 12px 18px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.55);
+
+    backdrop-filter: blur(15px);
+
+    color: #4d91b0;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(100,180,210,0.12);
+
+    transition: 0.3s;
+}
+
+.sort-button:hover {
+    background: rgba(255,255,255,0.85);
+    transform: translateY(-2px);
+}
+
+.sort-options {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 0;
+
+    width: 100%;
+
+    padding: 8px;
+
+    box-sizing: border-box;
+
+    background: rgba(225,248,255,0.85);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(80,160,200,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-8px);
+
+    transition: 0.25s;
+
+    z-index: 10;
+}
+
+.sort-options.open {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.sort-option {
+    display: block;
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: #4d91b0;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.sort-option:hover {
+    background: rgba(255,255,255,0.75);
+}
+
+.sort-option.active {
+    background: rgba(255,255,255,0.9);
+
+    color: #3685a5;
+
+    font-weight: 700;
+}
+
+/* ===================================
+   曲追加フォーム
+=================================== */
+
+.add-song-area {
+    width: 90%;
+    max-width: 420px;
+
+    margin: 35px auto;
+
+    padding: 25px;
+
+    background: rgba(255,255,255,0.42);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px rgba(100,180,210,0.15);
+}
+
+.add-song-area h3 {
+    color: #5b9fba;
+    margin-bottom: 22px;
+}
+
+.add-song-area input {
+    display: block;
+
+    width: 100%;
+
+    margin-bottom: 13px;
+
+    padding: 13px 16px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.65);
+
+    color: #4d91b0;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.add-song-area input::placeholder {
+    color: #91b9ca;
+}
+
+.add-song-area input:focus {
+    background: rgba(255,255,255,0.9);
+
+    border-color: #9cdaec;
+
+    box-shadow: 0 0 12px rgba(130,210,235,0.25);
+}
+
+.add-song-area button {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 13px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(170,230,245,0.85),
+        rgba(220,245,255,0.9)
+    );
+
+    color: #478ca8;
+
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.add-song-area button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 20px rgba(100,180,210,0.2);
+}
+
+/* ===================================
+   編集・削除ボタン
+=================================== */
+
+.edit-button,
+.delete-button {
+    margin-top: 13px;
+    margin-right: 8px;
+
+    padding: 7px 15px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 20px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.edit-button {
+    background: rgba(180,230,245,0.75);
+    color: #478ca8;
+}
+
+.delete-button {
+    background: rgba(255,220,225,0.65);
+    color: #c47d91;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+/* ===================================
+   管理者ログイン
+=================================== */
+
+.admin-open-button {
+    position: fixed;
+
+    top: 15px;
+    right: 15px;
+
+    z-index: 1000;
+
+    padding: 8px 16px;
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.55);
+
+    color: #78aab3;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.admin-open-button:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+}
+
+.login-area {
+    position: fixed;
+
+    top: 60px;
+    right: 15px;
+
+    z-index: 1001;
+
+    width: 90%;
+    max-width: 320px;
+
+    margin: 0;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    background: rgba(255,255,255,0.8);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(100,180,200,0.15);
+
+    text-align: center;
+}
+
+.login-area h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #568d9b;
+}
+
+.login-area input {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid rgba(150,210,220,0.5);
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.85);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.login-area input:focus {
+    border-color: #91d5df;
+
+    box-shadow: 0 0 8px rgba(145,213,223,0.3);
+}
+
+.login-area button {
+    padding: 9px 22px;
+
+    border: none;
+
+    border-radius: 20px;
+
+    background: linear-gradient(135deg,#a8e1e8,#c9e9ed);
+
+    color: #477e89;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-area button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(100,180,200,0.2);
+}
+
+#login-message {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ===================================
+   フッター
+=================================== */
+
+.footer-decoration {
+    margin-top: 35px;
+
+    color: #a0d6e5;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+}
+
+/* ===================================
+   スマホ対応
+=================================== */
+
+@media (max-width: 600px) {
+
+    .main-header {
+        padding-top: 75px;
+    }
+
+    .song-container {
+        width: 93%;
+        padding: 20px 15px;
+        margin-top: 35px;
+    }
+
+    .song-title {
+        font-size: 16px;
+    }
+
+    .sort-area {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .custom-select {
+        width: 150px;
+    }
+
+    .sort-button {
+        font-size: 12px;
+        padding: 11px;
+    }
+
+    .add-song-area {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .login-area {
+        right: 10px;
+        top: 55px;
+    }
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

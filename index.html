@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ameri's Songs</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 背景の泡 -->
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+    <div class="bubble bubble4"></div>
+    <div class="bubble bubble5"></div>
+    <div class="bubble bubble6"></div>
+    <div class="bubble bubble7"></div>
+    <div class="bubble bubble8"></div>
+    <div class="bubble bubble9"></div>
+    <div class="bubble bubble10"></div>
+    <div class="bubble bubble11"></div>
+    <div class="bubble bubble12"></div>
+    <div class="bubble bubble13"></div>
+    <div class="bubble bubble14"></div>
+    <div class="bubble bubble15"></div>
+    <div class="bubble bubble16"></div>
+    <div class="bubble bubble17"></div>
+    <div class="bubble bubble18"></div>
+
+    <!-- 管理者ボタン -->
+    <button id="admin-open-button" class="admin-open-button">
+        Admin 🫧
+    </button>
+
+    <!-- ログイン画面 -->
+    <div class="login-area" id="login-area" style="display: none;">
+
+        <h2>🫧 Admin Login</h2>
+
+        <input
+            type="email"
+            id="login-email"
+            placeholder="メールアドレス"
+        >
+
+        <input
+            type="password"
+            id="login-password"
+            placeholder="パスワード"
+        >
+
+        <button id="login-button">ログイン</button>
+
+        <button id="logout-button" style="display: none;">
+            ログアウト
+        </button>
+
+        <p id="login-message"></p>
+
+    </div>
+
+    <!-- メインタイトル -->
+    <header class="main-header">
+
+        <div class="title-decoration">✧･ﾟ: *✧･ﾟ:* 🫧</div>
+
+        <h1>Ameri's Songs</h1>
+
+        <p>アメリの歌える曲一覧 🫧</p>
+
+        <div class="header-decoration">𓂃 ࣪˖ ִֶָ𐀔</div>
+
+    </header>
+
+    <!-- 曲一覧 -->
+    <main class="song-container">
+
+        <h2>🎵 Song List</h2>
+
+        <p class="container-description">
+            Ameri's Singable Songs
+        </p>
+
+        <!-- 検索 -->
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="曲名・アーティスト名で検索..."
+            >
+
+        </div>
+
+        <!-- 並び替え -->
+        <div class="sort-area">
+
+            <span>並び替え：</span>
+
+            <div class="custom-select">
+
+                <button
+                    id="sort-button"
+                    class="sort-button"
+                    type="button"
+                >
+                    追加順 🫧
+                </button>
+
+                <div id="sort-options" class="sort-options">
+
+                    <button
+                        class="sort-option active"
+                        data-value="added"
+                        type="button"
+                    >
+                        追加順
+                    </button>
+
+                    <button
+                        class="sort-option"
+                        data-value="title"
+                        type="button"
+                    >
+                        あいうえお順
+                    </button>
+
+                    <button
+                        class="sort-option"
+                        data-value="artist"
+                        type="button"
+                    >
+                        アーティスト順
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 曲追加 -->
+        <div
+            class="add-song-area"
+            id="add-song-area"
+            style="display: none;"
+        >
+
+            <h3>🫧 曲を追加する</h3>
+
+            <input
+                type="text"
+                id="new-title"
+                placeholder="曲名"
+            >
+
+            <input
+                type="text"
+                id="new-title-reading"
+                placeholder="曲名の読み方（ひらがな）"
+            >
+
+            <input
+                type="text"
+                id="new-artist"
+                placeholder="アーティスト名"
+            >
+
+            <input
+                type="text"
+                id="new-artist-reading"
+                placeholder="アーティスト名の読み方（ひらがな）"
+            >
+
+            <button id="add-song-button">
+                曲を追加 🫧
+            </button>
+
+        </div>
+
+        <!-- 曲一覧表示 -->
+        <div id="song-list"></div>
+
+        <div class="footer-decoration">
+            ✧･ﾟ: *✧･ﾟ:* 🫧 *:･ﾟ✧*:･ﾟ✧
+        </div>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
