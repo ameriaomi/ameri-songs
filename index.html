@@ -192,6 +192,109 @@
         <!-- 曲一覧表示 -->
         <div id="song-list"></div>
 
+<!-- ===================================
+     曲リクエスト
+=================================== -->
+
+<section class="request-area">
+
+    <h2>💌 Song Request</h2>
+
+    <p>歌ってほしい曲をリクエストしてね！</p>
+
+    <input
+        type="text"
+        id="request-title"
+        placeholder="曲名（必須）"
+        maxlength="200"
+    >
+
+    <input
+        type="text"
+        id="request-artist"
+        placeholder="アーティスト名"
+        maxlength="200"
+    >
+
+    <textarea
+        id="request-message"
+        placeholder="メッセージ（任意）"
+        maxlength="1000"
+    ></textarea>
+
+    <button id="request-button">
+        リクエストを送る 🫧
+    </button>
+
+    <p id="request-message-display"></p>
+
+</section>
+
+
+<!-- ===================================
+     管理者用リクエスト管理
+=================================== -->
+
+<section
+    class="admin-request-area"
+    id="admin-request-area"
+    style="display: none;"
+>
+
+    <h2>📩 Song Requests</h2>
+
+    <div id="admin-request-list"></div>
+
+</section>
+
+
+<!-- ===================================
+     管理者用 配信履歴管理
+=================================== -->
+
+<section
+    class="admin-session-area"
+    id="admin-session-area"
+    style="display: none;"
+>
+
+    <h2>🎤 Singing History</h2>
+
+    <h3>配信を登録する</h3>
+
+    <input
+        type="text"
+        id="session-title"
+        placeholder="配信タイトル"
+    >
+
+    <input
+        type="date"
+        id="session-date"
+    >
+
+    <textarea
+        id="session-notes"
+        placeholder="メモ（任意）"
+    ></textarea>
+
+    <button id="create-session-button">
+        配信を登録 🫧
+    </button>
+
+    <div id="session-list"></div>
+
+</section>
+
+
+<!-- ===================================
+     ページ上部へ戻る
+=================================== -->
+
+<button id="back-to-top" type="button">
+    ↑ TOP
+</button>
+
         <div class="footer-decoration">
             ✧･ﾟ: *✧･ﾟ:* 🫧 *:･ﾟ✧*:･ﾟ✧
         </div>
