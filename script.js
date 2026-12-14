@@ -1081,3 +1081,52 @@ backToTop?.addEventListener("click", () => {
 // ===================================
 loadSongs();
 checkLoginStatus();
+
+// ===================================
+// 羽が上から降ってくる演出
+// ===================================
+
+function createFeather() {
+    const container = $("feather-container");
+
+    if (!container) return;
+
+    // 動きを減らす設定の人には表示しない
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+    const feather = document.createElement("span");
+
+    feather.className = "feather";
+    feather.textContent = "🪶";
+
+    feather.style.left =
+        Math.random() * 100 + "vw";
+
+    feather.style.fontSize =
+        (12 + Math.random() * 14) + "px";
+
+    const duration = 10 + Math.random() * 12;
+
+    feather.style.animationDuration =
+        duration + "s";
+
+    feather.style.setProperty(
+        "--sway",
+        (Math.random() * 160 - 80) + "px"
+    );
+
+    container.appendChild(feather);
+
+    setTimeout(() => {
+        feather.remove();
+    }, duration * 1000);
+}
+
+// 1.8秒ごとに羽を発生させる
+setInterval(createFeather, 1800);
