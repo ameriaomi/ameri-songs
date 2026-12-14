@@ -1,49 +1,34 @@
 // ===================================
 // Supabase 接続設定
 // ===================================
-
 const SUPABASE_URL = "https://vueiuqrigukyfbapfjbc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5aNzc84RaXvbB-GSewBq7Q_MEQVrcTe";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ===================================
 // 管理者設定・共通データ
 // ===================================
-
 const ADMIN_UID = "fdaed81d-e52b-46ff-bf70-73a089881f5b";
-
 let isAdmin = false;
 let isLoggedIn = false;
 let songs = [];
 let currentSort = "added";
 
 const $ = id => document.getElementById(id);
-
 const songList = $("song-list");
 const searchInput = $("search-input");
 const sortButton = $("sort-button");
 const sortOptions = $("sort-options");
 const sortOptionButtons = document.querySelectorAll(".sort-option");
-
 const addSongButton = $("add-song-button");
-
 const loginEmail = $("login-email");
 const loginPassword = $("login-password");
 const loginButton = $("login-button");
 const logoutButton = $("logout-button");
 const loginMessage = $("login-message");
-
 const adminOpenButton = $("admin-open-button");
 const loginArea = $("login-area");
 const addSongArea = $("add-song-area");
-
-// ===================================
-// 文字列の正規化
-// ===================================
 
 function normalizeText(value) {
     return String(value || "")
@@ -55,7 +40,6 @@ function normalizeText(value) {
 // ===================================
 // 曲データ読み込み
 // ===================================
-
 async function loadSongs() {
     const { data, error } = await supabaseClient
         .from("songs")
@@ -64,11 +48,7 @@ async function loadSongs() {
 
     if (error) {
         console.error("曲読み込みエラー:", error);
-
-        if (songList) {
-            songList.textContent = "曲を読み込めませんでした 🫧";
-        }
-
+        songList.textContent = "曲を読み込めませんでした 🫧";
         return;
     }
 
@@ -105,7 +85,6 @@ async function loadSongs() {
 // ===================================
 // 曲一覧・検索・並び替え
 // ===================================
-
 function updateSongs() {
     let filtered = [...songs];
 
@@ -118,9 +97,7 @@ function updateSongs() {
                 song.titleReading,
                 song.artist,
                 song.artistReading
-            ].some(value =>
-                normalizeText(value).includes(keyword)
-            )
+            ].some(value => normalizeText(value).includes(keyword))
         );
     }
 
@@ -128,10 +105,12 @@ function updateSongs() {
         filtered.sort((a, b) =>
             a.titleReading.localeCompare(b.titleReading, "ja")
         );
+
     } else if (currentSort === "artist") {
         filtered.sort((a, b) =>
             a.artistReading.localeCompare(b.artistReading, "ja")
         );
+
     } else if (currentSort === "added") {
         filtered.sort((a, b) =>
             new Date(b.addedAt) - new Date(a.addedAt)
@@ -141,9 +120,10 @@ function updateSongs() {
     displaySongs(filtered);
 }
 
+// ===================================
+// 曲表示
+// ===================================
 function displaySongs(songArray) {
-    if (!songList) return;
-
     songList.innerHTML = "";
 
     if (!songArray.length) {
@@ -156,38 +136,66 @@ function displaySongs(songArray) {
         const card = document.createElement("div");
         card.className = "song-card";
 
+        // 曲名
         const title = document.createElement("p");
         title.className = "song-title";
         title.textContent = song.title;
 
+        // アーティスト名
         const artist = document.createElement("p");
         artist.className = "artist-name";
         artist.textContent = "Artist：" + song.artist;
 
         card.append(title, artist);
 
+        // ===================================
+        // 管理者モード限定表示
+        // ===================================
         if (isAdmin) {
+
+            // 管理番号表示
+            const rightsInfo = document.createElement("div");
+            rightsInfo.className = "admin-rights-info";
+
+            const jasrac = document.createElement("p");
+            jasrac.textContent =
+                "JASRAC：" + (song.jasracCode || "未登録");
+
+            const nextone = document.createElement("p");
+            nextone.textContent =
+                "NexTone：" + (song.nextoneCode || "未登録");
+
+            rightsInfo.append(jasrac, nextone);
+            card.appendChild(rightsInfo);
+
+            // 管理番号編集ボタン
             const rightsButton = document.createElement("button");
             rightsButton.textContent = "管理番号 📝";
-            rightsButton.addEventListener("click", () =>
-                editSongRights(song)
-            );
+            rightsButton.addEventListener("click", () => {
+                editSongRights(song);
+            });
 
+            // 曲編集ボタン
             const editButton = document.createElement("button");
             editButton.textContent = "編集 ✏️";
             editButton.className = "edit-button";
-            editButton.addEventListener("click", () =>
-                editSong(song)
-            );
+            editButton.addEventListener("click", () => {
+                editSong(song);
+            });
 
+            // 曲削除ボタン
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "削除 🗑️";
             deleteButton.className = "delete-button";
-            deleteButton.addEventListener("click", () =>
-                deleteSong(song)
-            );
+            deleteButton.addEventListener("click", () => {
+                deleteSong(song);
+            });
 
-            card.append(rightsButton, editButton, deleteButton);
+            card.append(
+                rightsButton,
+                editButton,
+                deleteButton
+            );
         }
 
         songList.appendChild(card);
@@ -197,7 +205,7 @@ function displaySongs(songArray) {
 searchInput?.addEventListener("input", updateSongs);
 
 sortButton?.addEventListener("click", () => {
-    sortOptions?.classList.toggle("open");
+    sortOptions.classList.toggle("open");
 });
 
 sortOptionButtons.forEach(button => {
@@ -209,13 +217,10 @@ sortOptionButtons.forEach(button => {
         );
 
         button.classList.add("active");
+        sortButton.textContent =
+            button.textContent.trim() + " 🫧";
 
-        if (sortButton) {
-            sortButton.textContent =
-                button.textContent.trim() + " 🫧";
-        }
-
-        sortOptions?.classList.remove("open");
+        sortOptions.classList.remove("open");
 
         updateSongs();
     });
@@ -230,13 +235,14 @@ document.addEventListener("click", event => {
 // ===================================
 // 管理番号の保存
 // ===================================
-
 async function saveSongRights(songId, jasrac, nextone) {
     if (!jasrac && !nextone) {
-        return await supabaseClient
+        const { error } = await supabaseClient
             .from("song_rights")
             .delete()
             .eq("song_id", songId);
+
+        return { error };
     }
 
     return await supabaseClient
@@ -246,30 +252,25 @@ async function saveSongRights(songId, jasrac, nextone) {
             jasrac_code: jasrac || null,
             nextone_code: nextone || null,
             updated_at: new Date().toISOString()
-        }, {
-            onConflict: "song_id"
         });
 }
 
 // ===================================
-// 曲追加
+// 曲追加（管理番号も同時登録）
 // ===================================
-
 addSongButton?.addEventListener("click", async () => {
     if (!isAdmin) {
-        alert("管理者のみ追加できます！");
-        return;
+        return alert("管理者のみ追加できます！");
     }
 
-    const title = $("new-title")?.value.trim() || "";
-    const titleReading =
-        $("new-title-reading")?.value.trim() || "";
-    const artist = $("new-artist")?.value.trim() || "";
-    const artistReading =
-        $("new-artist-reading")?.value.trim() || "";
+    const title = $("new-title").value.trim();
+    const titleReading = $("new-title-reading").value.trim();
+    const artist = $("new-artist").value.trim();
+    const artistReading = $("new-artist-reading").value.trim();
 
     const jasrac =
         $("new-jasrac-code")?.value.trim() || "";
+
     const nextone =
         $("new-nextone-code")?.value.trim() || "";
 
@@ -303,8 +304,8 @@ addSongButton?.addEventListener("click", async () => {
             console.error("管理番号保存エラー:", rightsError);
 
             alert(
-                "曲は追加できたけど、管理番号の保存に失敗したよ。"
-                + "曲一覧の「管理番号」から登録してね。"
+                "曲は追加できたけど、管理番号の保存に失敗したよ。" +
+                "曲一覧の「管理番号」から登録してね。"
             );
         }
     }
@@ -326,9 +327,8 @@ addSongButton?.addEventListener("click", async () => {
 });
 
 // ===================================
-// 曲編集
+// 曲編集・削除
 // ===================================
-
 async function editSong(song) {
     if (!isAdmin) return;
 
@@ -337,13 +337,17 @@ async function editSong(song) {
 
     const newTitleReading =
         prompt("曲名の読み方", song.titleReading);
+
     if (newTitleReading === null) return;
 
-    const newArtist = prompt("アーティスト名", song.artist);
+    const newArtist =
+        prompt("アーティスト名", song.artist);
+
     if (newArtist === null) return;
 
     const newArtistReading =
         prompt("アーティスト名の読み方", song.artistReading);
+
     if (newArtistReading === null) return;
 
     if (
@@ -352,7 +356,7 @@ async function editSong(song) {
             newTitleReading,
             newArtist,
             newArtistReading
-        ].every(value => value.trim())
+        ].every(v => v.trim())
     ) {
         alert("空欄にはできないよ！");
         return;
@@ -379,14 +383,11 @@ async function editSong(song) {
     await loadSongs();
 }
 
-// ===================================
-// 曲削除
-// ===================================
-
 async function deleteSong(song) {
-    if (!isAdmin) return;
-
-    if (!confirm(`「${song.title}」を削除してもいい？`)) {
+    if (
+        !isAdmin ||
+        !confirm(`「${song.title}」を削除してもいい？`)
+    ) {
         return;
     }
 
@@ -409,7 +410,6 @@ async function deleteSong(song) {
 // ===================================
 // 管理番号編集
 // ===================================
-
 async function editSongRights(song) {
     if (!isAdmin) return;
 
@@ -466,20 +466,17 @@ async function editSongRights(song) {
 }
 
 // ===================================
-// リクエスト送信
-// YouTube URL対応・重複チェック
+// リクエスト送信（YouTube URL対応）
 // ===================================
-
 $("request-button")?.addEventListener("click", async () => {
-    const title = $("request-title")?.value.trim() || "";
-    const artist = $("request-artist")?.value.trim() || "";
-    const message = $("request-message")?.value.trim() || "";
+    const title = $("request-title").value.trim();
+    const artist = $("request-artist").value.trim();
+    const message = $("request-message").value.trim();
+
     const youtubeUrl =
         $("request-youtube-url")?.value.trim() || "";
 
     const result = $("request-message-display");
-
-    if (!result) return;
 
     if (!title) {
         result.textContent = "曲名を入力してね！";
@@ -503,14 +500,15 @@ $("request-button")?.addEventListener("click", async () => {
                     "www.youtu.be"
                 ].includes(host)
             ) {
-                throw new Error("invalid URL");
+                throw new Error("invalid host");
             }
 
             safeYoutubeUrl = parsed.href;
 
         } catch {
             result.textContent =
-                "YouTubeのURLを正しく入力してね！";
+                "YouTubeのURLを正しく入力してね！（https://www.youtube.com/ または https://youtu.be/）";
+
             return;
         }
     }
@@ -526,6 +524,7 @@ $("request-button")?.addEventListener("click", async () => {
         console.error(loadError);
         result.textContent =
             "確認できませんでした。もう一度試してね。";
+
         return;
     }
 
@@ -543,6 +542,7 @@ $("request-button")?.addEventListener("click", async () => {
     if (duplicate) {
         result.textContent =
             "この曲はすでに歌える曲リストに登録されています！🫧";
+
         return;
     }
 
@@ -559,6 +559,7 @@ $("request-button")?.addEventListener("click", async () => {
         console.error(error);
         result.textContent =
             "送信できませんでした。もう一度試してね。";
+
         return;
     }
 
@@ -578,13 +579,10 @@ $("request-button")?.addEventListener("click", async () => {
 // ===================================
 // 管理者用リクエスト一覧
 // ===================================
-
 async function loadRequests() {
     if (!isAdmin) return;
 
     const list = $("admin-request-list");
-    if (!list) return;
-
     list.textContent = "読み込み中...";
 
     const { data, error } = await supabaseClient
@@ -594,8 +592,7 @@ async function loadRequests() {
 
     if (error) {
         console.error(error);
-        list.textContent =
-            "リクエストを読み込めませんでした";
+        list.textContent = "リクエストを読み込めませんでした";
         return;
     }
 
@@ -604,6 +601,7 @@ async function loadRequests() {
     if (!data.length) {
         list.textContent =
             "現在リクエストはありません 🫧";
+
         return;
     }
 
@@ -630,7 +628,6 @@ async function loadRequests() {
 
         if (request.youtube_url) {
             const link = document.createElement("a");
-
             link.href = request.youtube_url;
             link.textContent = "YouTubeを開く ▶";
             link.target = "_blank";
@@ -645,14 +642,13 @@ async function loadRequests() {
         deleteButton.textContent = "対応済み・削除";
 
         deleteButton.addEventListener("click", async () => {
-            if (!confirm("このリクエストを削除する？")) {
-                return;
-            }
+            if (!confirm("このリクエストを削除する？")) return;
 
-            const { error: deleteError } = await supabaseClient
-                .from("song_requests")
-                .delete()
-                .eq("id", request.id);
+            const { error: deleteError } =
+                await supabaseClient
+                    .from("song_requests")
+                    .delete()
+                    .eq("id", request.id);
 
             if (deleteError) {
                 console.error(deleteError);
@@ -671,13 +667,12 @@ async function loadRequests() {
 // ===================================
 // 配信履歴作成
 // ===================================
-
 $("create-session-button")?.addEventListener("click", async () => {
     if (!isAdmin) return;
 
-    const title = $("session-title")?.value.trim() || "";
-    const date = $("session-date")?.value || "";
-    const notes = $("session-notes")?.value.trim() || "";
+    const title = $("session-title").value.trim();
+    const date = $("session-date").value;
+    const notes = $("session-notes").value.trim();
 
     if (!title) {
         alert("配信タイトルを入力してね！");
@@ -702,9 +697,7 @@ $("create-session-button")?.addEventListener("click", async () => {
         "session-title",
         "session-date",
         "session-notes"
-    ].forEach(id => {
-        if ($(id)) $(id).value = "";
-    });
+    ].forEach(id => $(id).value = "");
 
     alert("配信を登録したよ！🫧");
 
@@ -712,15 +705,12 @@ $("create-session-button")?.addEventListener("click", async () => {
 });
 
 // ===================================
-// 配信履歴・曲検索・管理番号保存
+// 配信履歴・曲検索・管理番号スナップショット
 // ===================================
-
 async function loadSessions() {
     if (!isAdmin) return;
 
     const list = $("session-list");
-    if (!list) return;
-
     list.textContent = "読み込み中...";
 
     const { data, error } = await supabaseClient
@@ -739,6 +729,7 @@ async function loadSessions() {
     if (!data.length) {
         list.textContent =
             "まだ配信履歴がありません 🫧";
+
         return;
     }
 
@@ -753,9 +744,9 @@ async function loadSessions() {
         date.textContent = "配信日：" + session.held_at;
 
         const notes = document.createElement("p");
-        notes.textContent = "メモ：" + (session.notes || "なし");
+        notes.textContent =
+            "メモ：" + (session.notes || "なし");
 
-        // 曲検索欄
         const songArea = document.createElement("div");
 
         const search = document.createElement("input");
@@ -767,6 +758,12 @@ async function loadSessions() {
         );
 
         const select = document.createElement("select");
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "歌った曲を選択";
+
+        select.appendChild(defaultOption);
 
         function refreshSessionSongOptions() {
             const keyword = normalizeText(search.value);
@@ -791,7 +788,6 @@ async function loadSessions() {
                 ).includes(keyword)
             ).forEach(song => {
                 const option = document.createElement("option");
-
                 option.value = song.id;
                 option.textContent =
                     song.title + " / " + song.artist;
@@ -807,7 +803,6 @@ async function loadSessions() {
 
         refreshSessionSongOptions();
 
-        // 曲追加ボタン
         const addButton = document.createElement("button");
         addButton.textContent = "この曲を追加";
 
@@ -821,16 +816,19 @@ async function loadSessions() {
                 return;
             }
 
-            const { error: insertError } = await supabaseClient
-                .from("singing_session_songs")
-                .insert([{
-                    session_id: session.id,
-                    song_id: selectedSong.id,
-                    song_title: selectedSong.title,
-                    artist: selectedSong.artist,
-                    jasrac_code: selectedSong.jasracCode || null,
-                    nextone_code: selectedSong.nextoneCode || null
-                }]);
+            const { error: insertError } =
+                await supabaseClient
+                    .from("singing_session_songs")
+                    .insert([{
+                        session_id: session.id,
+                        song_id: selectedSong.id,
+                        song_title: selectedSong.title,
+                        artist: selectedSong.artist,
+                        jasrac_code:
+                            selectedSong.jasracCode || null,
+                        nextone_code:
+                            selectedSong.nextoneCode || null
+                    }]);
 
             if (insertError) {
                 console.error(insertError);
@@ -841,7 +839,6 @@ async function loadSessions() {
             await loadSessions();
         });
 
-        // 登録済み歌唱曲
         const trackList = document.createElement("div");
 
         const { data: tracks, error: trackError } =
@@ -865,14 +862,18 @@ async function loadSessions() {
                 trackName.textContent =
                     track.song_title + " / " + (track.artist || "");
 
+                row.appendChild(trackName);
+
                 const rights = document.createElement("p");
                 rights.textContent =
                     "JASRAC：" + (track.jasrac_code || "未登録") +
                     "　NexTone：" + (track.nextone_code || "未登録");
 
-                row.append(trackName, rights);
+                row.appendChild(rights);
 
-                const removeButton = document.createElement("button");
+                const removeButton =
+                    document.createElement("button");
+
                 removeButton.textContent = "削除";
 
                 removeButton.addEventListener("click", async () => {
@@ -900,23 +901,23 @@ async function loadSessions() {
             });
         }
 
-        // 配信削除
         const deleteSessionButton =
             document.createElement("button");
 
         deleteSessionButton.textContent = "この配信を削除";
 
         deleteSessionButton.addEventListener("click", async () => {
-            if (!confirm(
-                `「${session.title}」を削除してもいい？`
-            )) {
+            if (
+                !confirm(`「${session.title}」を削除してもいい？`)
+            ) {
                 return;
             }
 
-            const { error: deleteError } = await supabaseClient
-                .from("singing_sessions")
-                .delete()
-                .eq("id", session.id);
+            const { error: deleteError } =
+                await supabaseClient
+                    .from("singing_sessions")
+                    .delete()
+                    .eq("id", session.id);
 
             if (deleteError) {
                 console.error(deleteError);
@@ -947,9 +948,8 @@ async function loadSessions() {
 }
 
 // ===================================
-// ログイン状態・管理者表示
+// ログイン表示更新
 // ===================================
-
 function updateLoginDisplay(session) {
     const userId = session?.user?.id;
 
@@ -957,61 +957,42 @@ function updateLoginDisplay(session) {
     isAdmin = isLoggedIn && userId === ADMIN_UID;
 
     if (isAdmin) {
-        if (addSongArea) addSongArea.style.display = "block";
+        addSongArea.style.display = "block";
+        loginButton.style.display = "none";
+        logoutButton.style.display = "inline-block";
 
-        if (loginButton) loginButton.style.display = "none";
-        if (logoutButton) logoutButton.style.display = "inline-block";
+        loginMessage.textContent =
+            "管理者ログイン中！🫧";
 
-        if (loginMessage) {
-            loginMessage.textContent =
-                "管理者ログイン中！🫧";
-        }
-
-        const requestArea = $("admin-request-area");
-        const sessionArea = $("admin-session-area");
-
-        if (requestArea) requestArea.style.display = "block";
-        if (sessionArea) sessionArea.style.display = "block";
+        $("admin-request-area").style.display = "block";
+        $("admin-session-area").style.display = "block";
 
         loadRequests();
         loadSessions();
 
     } else {
-        if (addSongArea) addSongArea.style.display = "none";
+        addSongArea.style.display = "none";
 
-        if (loginButton) {
-            loginButton.style.display =
-                isLoggedIn ? "none" : "inline-block";
-        }
+        loginButton.style.display =
+            isLoggedIn ? "none" : "inline-block";
 
-        if (logoutButton) {
-            logoutButton.style.display =
-                isLoggedIn ? "inline-block" : "none";
-        }
+        logoutButton.style.display =
+            isLoggedIn ? "inline-block" : "none";
 
-        if (loginMessage) {
-            loginMessage.textContent = isLoggedIn
-                ? "ログイン中（管理者権限なし）"
-                : "";
-        }
+        loginMessage.textContent = isLoggedIn
+            ? "ログイン中（管理者権限なし）"
+            : "";
 
-        const requestArea = $("admin-request-area");
-        const sessionArea = $("admin-session-area");
+        $("admin-request-area").style.display = "none";
+        $("admin-session-area").style.display = "none";
 
-        if (requestArea) requestArea.style.display = "none";
-        if (sessionArea) sessionArea.style.display = "none";
-
-        if (!isLoggedIn && loginPassword) {
+        if (!isLoggedIn) {
             loginPassword.value = "";
         }
     }
 
     updateSongs();
 }
-
-// ===================================
-// ログイン状態確認
-// ===================================
 
 async function checkLoginStatus() {
     const { data, error } =
@@ -1030,19 +1011,14 @@ async function checkLoginStatus() {
     updateLoginDisplay(data.session);
 }
 
-supabaseClient.auth.onAuthStateChange(
-    (event, session) => {
-        updateLoginDisplay(session);
-    }
-);
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    updateLoginDisplay(session);
+});
 
 // ===================================
-// 管理者ログイン画面
+// 管理者ログイン・ログアウト
 // ===================================
-
 adminOpenButton?.addEventListener("click", () => {
-    if (!loginArea) return;
-
     loginArea.style.display =
         loginArea.style.display === "none"
             ? "block"
@@ -1050,46 +1026,31 @@ adminOpenButton?.addEventListener("click", () => {
 });
 
 loginButton?.addEventListener("click", async () => {
-    const email = loginEmail?.value.trim() || "";
-    const password = loginPassword?.value || "";
+    const email = loginEmail.value.trim();
+    const password = loginPassword.value;
 
     if (!email || !password) {
-        if (loginMessage) {
-            loginMessage.textContent =
-                "入力欄を埋めてね！";
-        }
+        loginMessage.textContent = "入力欄を埋めてね！";
         return;
     }
 
-    if (loginMessage) {
-        loginMessage.textContent = "ログイン中...";
-    }
+    loginMessage.textContent = "ログイン中...";
 
-    const { error } = await supabaseClient.auth
-        .signInWithPassword({
+    const { error } =
+        await supabaseClient.auth.signInWithPassword({
             email,
             password
         });
 
     if (error) {
         console.error(error);
-
-        if (loginMessage) {
-            loginMessage.textContent =
-                "ログインできませんでした。";
-        }
-
+        loginMessage.textContent =
+            "ログインできませんでした。";
         return;
     }
 
-    if (loginArea) {
-        loginArea.style.display = "none";
-    }
+    loginArea.style.display = "none";
 });
-
-// ===================================
-// ログアウト
-// ===================================
 
 logoutButton?.addEventListener("click", async () => {
     const { error } =
@@ -1097,19 +1058,15 @@ logoutButton?.addEventListener("click", async () => {
 
     if (error) {
         console.error(error);
-        alert("ログアウトできませんでした");
         return;
     }
 
-    if (loginArea) {
-        loginArea.style.display = "none";
-    }
+    loginArea.style.display = "none";
 });
 
 // ===================================
-// TOPボタン
+// TOPボタン：常時表示
 // ===================================
-
 const backToTop = $("back-to-top");
 
 backToTop?.addEventListener("click", () => {
@@ -1120,56 +1077,7 @@ backToTop?.addEventListener("click", () => {
 });
 
 // ===================================
-// 羽がふわふわ舞うアニメーション
-// ===================================
-
-function createFeather() {
-    const container = $("feather-container");
-
-    if (!container) return;
-
-    // 動きを減らす設定の人には表示しない
-    if (
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches
-    ) {
-        return;
-    }
-
-    const feather = document.createElement("span");
-
-    feather.className = "feather";
-    feather.textContent = "🪶";
-
-    feather.style.left =
-        Math.random() * 100 + "vw";
-
-    feather.style.fontSize =
-        (12 + Math.random() * 14) + "px";
-
-    const duration = 10 + Math.random() * 12;
-
-    feather.style.animationDuration =
-        duration + "s";
-
-    feather.style.setProperty(
-        "--sway",
-        (Math.random() * 160 - 80) + "px"
-    );
-
-    container.appendChild(feather);
-
-    setTimeout(() => {
-        feather.remove();
-    }, duration * 1000);
-}
-
-setInterval(createFeather, 1800);
-
-// ===================================
 // 初期起動
 // ===================================
-
 loadSongs();
 checkLoginStatus();
