@@ -7,7 +7,6 @@
 
     <title>Ameri's Songs</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -38,8 +37,15 @@
     <div class="bubble bubble17"></div>
     <div class="bubble bubble18"></div>
 
+    <!-- 羽アニメーション -->
+    <div id="feather-container" aria-hidden="true"></div>
+
     <!-- 管理者ボタン -->
-    <button id="admin-open-button" class="admin-open-button">
+    <button
+        id="admin-open-button"
+        class="admin-open-button"
+        type="button"
+    >
         Admin 🫧
     </button>
 
@@ -48,21 +54,13 @@
 
         <h2>🫧 Admin Login</h2>
 
-        <input
-            type="email"
-            id="login-email"
-            placeholder="メールアドレス"
-        >
+        <input type="email" id="login-email" placeholder="メールアドレス">
 
-        <input
-            type="password"
-            id="login-password"
-            placeholder="パスワード"
-        >
+        <input type="password" id="login-password" placeholder="パスワード">
 
-        <button id="login-button">ログイン</button>
+        <button id="login-button" type="button">ログイン</button>
 
-        <button id="logout-button" style="display: none;">
+        <button id="logout-button" type="button" style="display: none;">
             ログアウト
         </button>
 
@@ -73,238 +71,236 @@
     <!-- メインタイトル -->
     <header class="main-header">
 
-        <div class="title-decoration">✧･ﾟ: *✧･ﾟ:* 🫧</div>
+        <div class="title-decoration">
+            ✧･ﾟ: *✧･ﾟ:* 🫧
+        </div>
 
         <h1>Ameri's Songs</h1>
 
         <p>アメリの歌える曲一覧 🫧</p>
 
-        <div class="header-decoration">𓂃 ࣪˖ ִֶָ𐀔</div>
+        <div class="header-decoration">
+            𓂃 ࣪˖ ִֶָ𐀔
+        </div>
 
     </header>
 
-    <!-- 曲一覧 -->
-    <main class="song-container">
+    <main>
 
-        <h2>🎵 Song List</h2>
+        <!-- 曲一覧 -->
+        <section class="song-container">
 
-        <p class="container-description">
-            Ameri's Singable Songs
-        </p>
+            <h2>🎵 Song List</h2>
 
-        <!-- 検索 -->
-        <div class="search-area">
+            <p class="container-description">
+                Ameri's Singable Songs
+            </p>
 
-            <input
-                type="text"
-                id="search-input"
-                placeholder="曲名・アーティスト名で検索..."
-            >
+            <!-- 検索 -->
+            <div class="search-area">
 
-        </div>
-
-        <!-- 並び替え -->
-        <div class="sort-area">
-
-            <span>並び替え：</span>
-
-            <div class="custom-select">
-
-                <button
-                    id="sort-button"
-                    class="sort-button"
-                    type="button"
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="曲名・アーティスト名で検索..."
                 >
-                    追加順 🫧
-                </button>
 
-                <div id="sort-options" class="sort-options">
+            </div>
 
-                    <button
-                        class="sort-option active"
-                        data-value="added"
-                        type="button"
-                    >
-                        追加順
+            <!-- 並び替え -->
+            <div class="sort-area">
+
+                <span>並び替え：</span>
+
+                <div class="custom-select">
+
+                    <button id="sort-button" class="sort-button" type="button">
+                        追加順 🫧
                     </button>
 
-                    <button
-                        class="sort-option"
-                        data-value="title"
-                        type="button"
-                    >
-                        あいうえお順
-                    </button>
+                    <div id="sort-options" class="sort-options">
 
-                    <button
-                        class="sort-option"
-                        data-value="artist"
-                        type="button"
-                    >
-                        アーティスト順
-                    </button>
+                        <button class="sort-option active" data-value="added" type="button">
+                            追加順
+                        </button>
+
+                        <button class="sort-option" data-value="title" type="button">
+                            あいうえお順
+                        </button>
+
+                        <button class="sort-option" data-value="artist" type="button">
+                            アーティスト順
+                        </button>
+
+                    </div>
 
                 </div>
 
             </div>
+                        <!-- 管理者用：曲追加 -->
+            <div
+                class="add-song-area"
+                id="add-song-area"
+                style="display: none;"
+            >
 
-        </div>
+                <h3>🫧 曲を追加する</h3>
 
-        <!-- 曲追加 -->
-        <div
-            class="add-song-area"
-            id="add-song-area"
+                <input
+                    type="text"
+                    id="new-title"
+                    placeholder="曲名"
+                >
+
+                <input
+                    type="text"
+                    id="new-title-reading"
+                    placeholder="曲名の読み方（ひらがな）"
+                >
+
+                <input
+                    type="text"
+                    id="new-artist"
+                    placeholder="アーティスト名"
+                >
+
+                <input
+                    type="text"
+                    id="new-artist-reading"
+                    placeholder="アーティスト名の読み方（ひらがな）"
+                >
+
+                <input
+                    type="text"
+                    id="new-jasrac-code"
+                    placeholder="JASRAC作品コード（任意）"
+                >
+
+                <input
+                    type="text"
+                    id="new-nextone-code"
+                    placeholder="NexTone作品コード（任意）"
+                >
+
+                <button id="add-song-button" type="button">
+                    曲を追加する
+                </button>
+
+            </div>
+
+            <!-- 曲一覧 -->
+            <div id="song-list">
+                <p>曲を読み込んでいます... 🫧</p>
+            </div>
+
+        </section>
+
+
+        <!-- 曲リクエスト -->
+        <section class="request-area">
+
+            <h2>💌 Song Request</h2>
+
+            <p>歌ってほしい曲をリクエストしてね！</p>
+
+            <input
+                type="text"
+                id="request-title"
+                placeholder="曲名（必須）"
+                maxlength="200"
+            >
+
+            <input
+                type="text"
+                id="request-artist"
+                placeholder="アーティスト名（任意）"
+                maxlength="200"
+            >
+
+            <input
+                type="url"
+                id="request-youtube-url"
+                placeholder="YouTube URL（任意）"
+            >
+
+            <button id="request-button" type="button">
+                リクエストする 🫧
+            </button>
+
+            <p id="request-message-display"></p>
+
+        </section>
+
+
+        <!-- 管理者用：リクエスト管理 -->
+        <section
+            class="admin-request-area"
+            id="admin-request-area"
             style="display: none;"
         >
 
-            <h3>🫧 曲を追加する</h3>
+            <h2>📩 Song Requests</h2>
 
-            <input
-                type="text"
-                id="new-title"
-                placeholder="曲名"
-            >
+            <p>届いたリクエスト一覧</p>
 
-            <input
-                type="text"
-                id="new-title-reading"
-                placeholder="曲名の読み方（ひらがな）"
-            >
+            <div id="admin-request-list"></div>
 
-            <input
-                type="text"
-                id="new-artist"
-                placeholder="アーティスト名"
-            >
-
-            <input
-                type="text"
-                id="new-artist-reading"
-                placeholder="アーティスト名の読み方（ひらがな）"
-            >
-
-            <button id="add-song-button">
-                曲を追加 🫧
-            </button>
-
-        </div>
-
-        <!-- 曲一覧表示 -->
-        <div id="song-list"></div>
-
-<!-- ===================================
-     曲リクエスト
-=================================== -->
-
-<section class="request-area">
-
-    <h2>💌 Song Request</h2>
-
-    <p>歌ってほしい曲をリクエストしてね！</p>
-
-    <input
-        type="text"
-        id="request-title"
-        placeholder="曲名（必須）"
-        maxlength="200"
-    >
-
-    <input
-        type="text"
-        id="request-artist"
-        placeholder="アーティスト名"
-        maxlength="200"
-    >
-
-    <textarea
-        id="request-message"
-        placeholder="メッセージ（任意）"
-        maxlength="1000"
-    ></textarea>
-
-    <button id="request-button">
-        リクエストを送る 🫧
-    </button>
-
-    <p id="request-message-display"></p>
-
-</section>
+        </section>
 
 
-<!-- ===================================
-     管理者用リクエスト管理
-=================================== -->
+        <!-- 管理者用：配信履歴 -->
+        <section
+            class="admin-session-area"
+            id="admin-session-area"
+            style="display: none;"
+        >
 
-<section
-    class="admin-request-area"
-    id="admin-request-area"
-    style="display: none;"
->
+            <h2>🎙️ Singing Sessions</h2>
 
-    <h2>📩 Song Requests</h2>
+            <p>配信・歌枠の履歴を管理する場所</p>
 
-    <div id="admin-request-list"></div>
+            <div class="session-create-area">
 
-</section>
+                <h3>🫧 配信履歴を作成</h3>
 
+                <input
+                    type="text"
+                    id="session-title"
+                    placeholder="配信タイトル"
+                >
 
-<!-- ===================================
-     管理者用 配信履歴管理
-=================================== -->
+                <input
+                    type="date"
+                    id="session-date"
+                >
 
-<section
-    class="admin-session-area"
-    id="admin-session-area"
-    style="display: none;"
->
+                <button
+                    id="create-session-button"
+                    type="button"
+                >
+                    配信履歴を作成
+                </button>
 
-    <h2>🎤 Singing History</h2>
+            </div>
 
-    <h3>配信を登録する</h3>
+            <div id="session-list"></div>
 
-    <input
-        type="text"
-        id="session-title"
-        placeholder="配信タイトル"
-    >
-
-    <input
-        type="date"
-        id="session-date"
-    >
-
-    <textarea
-        id="session-notes"
-        placeholder="メモ（任意）"
-    ></textarea>
-
-    <button id="create-session-button">
-        配信を登録 🫧
-    </button>
-
-    <div id="session-list"></div>
-
-</section>
-
-
-<!-- ===================================
-     ページ上部へ戻る
-=================================== -->
-
-<button id="back-to-top" type="button">
-    ↑ TOP
-</button>
-
-        <div class="footer-decoration">
-            ✧･ﾟ: *✧･ﾟ:* 🫧 *:･ﾟ✧*:･ﾟ✧
-        </div>
+        </section>
 
     </main>
+        <!-- トップへ戻るボタン -->
+    <button
+        id="back-to-top"
+        type="button"
+        aria-label="ページの先頭へ戻る"
+    >
+        ↑
+    </button>
 
-    <!-- Supabase -->
+    <!-- Supabase読み込み -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- JavaScript -->
+    <!-- 自作JavaScript読み込み -->
     <script src="script.js"></script>
 
 </body>
